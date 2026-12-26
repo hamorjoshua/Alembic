@@ -1,0 +1,350 @@
+/* A single status header leaves room for the board on a phone. */
+.actions .grid button {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px 6px;
+  justify-content: center;
+  padding-block: 6px;
+}
+.actions .grid small {
+  grid-column: 1/-1;
+  color: inherit;
+  font-size: 12px;
+}
+.actions .launch:not(.primary) {
+  color: var(--light);
+  border: 1px solid var(--gold);
+  outline: none;
+}
+.actions .launch small {
+  font-size: 12px;
+  text-align: right;
+  opacity: 1;
+}
+.actions .launch {
+  padding-block: 7px;
+}
+.actions .grid .primary {
+  background: var(--gold);
+  color: var(--bar);
+}
+.turn-tag {
+  text-align: center;
+}
+.turn-tag small {
+  display: none;
+}
+.live .coach {
+  position: static;
+  box-shadow: none;
+}
+.live .coach p {
+  display: inline;
+  margin: 0;
+}
+.live .coach .cap {
+  margin-right: 6px;
+}
+.live button:disabled {
+  opacity: 0.76;
+}
+.live button.cue {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.live.guided .cue {
+  scroll-margin-top: 6px;
+}
+@media (max-width: 799px) {
+  .turn-tag {
+    display: grid;
+    place-items: center;
+    position: relative;
+    min-height: 48px;
+  }
+  .turn-tag small {
+    display: block;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    pointer-events: none;
+    position: absolute;
+    bottom: 4px;
+    white-space: nowrap;
+  }
+  .turn-tag button,
+  .turn-tag > .cap {
+    padding-bottom: 16px;
+  }
+  .top .turn-tag button {
+    padding-bottom: 16px;
+  }
+  .turn-tag .cap {
+    color: var(--light);
+  }
+  .top:has(.turn-tag) {
+    background:
+      linear-gradient(90deg, var(--bar) 2%, color-mix(in srgb, var(--bar) 79%, transparent), var(--bar) 98%),
+      var(--cover) center var(--horizon, 43%) / cover;
+  }
+  .live .mast {
+    display: none;
+  }
+  .page.live {
+    padding-top: var(--gap);
+    padding-bottom: var(--gap);
+    --gap: 8px;
+  }
+  .live .coach {
+    padding: 7px 10px;
+    line-height: 1.28;
+  }
+  .live .position {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--paper);
+    box-shadow: 0 3px 0 var(--paper);
+  }
+  .live.guided .cue {
+    scroll-margin-top: 6px;
+  }
+  @media (max-height: 740px) {
+    .page.live {
+      --pad: 10px;
+      --gap: 6px;
+    }
+    .live .coach {
+      font-size: 13px;
+    }
+  }
+  @media (max-height: 545px) {
+    .live .position {
+      position: static;
+    }
+  }
+}
+@media (max-width: 365px) {
+  .page.live {
+    --gap: 5px;
+    --pad: 7px;
+  }
+  .actions .grid button {
+    font-size: 13px;
+  }
+  .actions .launch small {
+    font-size: 11.5px;
+  }
+}
+@media (max-height: 625px) {
+  .actions .grid button {
+    padding-block: 4px;
+  }
+}
+
+.actions .launch:not(.primary) {
+  background: #ffffff0b;
+  box-shadow: none;
+}
+.actions .grid .primary .icon,
+.actions .launch:not(.primary) .icon {
+  color: inherit;
+}
+
+.additions {
+  display: flex;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 760;
+  flex-wrap: wrap;
+}
+.additions > span {
+  white-space: nowrap;
+}
+.study {
+  padding-top: 14px;
+}
+.review-pair .cap {
+  display: block;
+  margin-bottom: 6px;
+}
+.review-pair small {
+  margin-top: 6px;
+}
+.comparison {
+  display: grid;
+  gap: 8px;
+}
+.comparison strong {
+  font-size: 14px;
+  display: block;
+  color: var(--accent);
+}
+.comparison .over strong {
+  color: #8b370d;
+}
+.comparison .axes span:not(.matched):not(.over) {
+  background: #dfebfc;
+}
+.comparison small {
+  text-align: center;
+}
+.axis-key {
+  position: sticky;
+  top: 58px;
+  z-index: 1;
+  padding: 6px;
+  background: var(--card);
+  font-weight: 650;
+  font-size: 13px;
+  border-bottom: 1px solid var(--edge);
+}
+.reaction {
+  clear: both;
+  font-size: 14px;
+}
+.reaction td,
+.reaction th {
+  text-align: center;
+  padding: 4px;
+}
+.reaction th:first-child {
+  text-align: left;
+}
+.reaction td.changed {
+  color: var(--accent);
+  background: var(--tint);
+  font-weight: 800;
+}
+.reaction tr:last-child {
+  font-weight: 800;
+}
+@media (max-width: 799px) {
+  .live .cup {
+    padding: 5px 7px;
+    gap: 6px;
+  }
+  .live .cup.active {
+    padding: 4px 6px;
+  }
+  .live .flask {
+    width: 42px;
+  }
+  .live .cup .axes {
+    margin-top: 3px;
+  }
+  .live .ingredient {
+    padding: 6px;
+    gap: 2px 5px;
+  }
+  .live .ingredient small {
+    padding-top: 1px;
+  }
+  .live .ingredient strong {
+    font-size: 15px;
+  }
+  .live .callout {
+    padding: 6px;
+  }
+  .live .ingredient .sprite {
+    width: 39px;
+  }
+  .live .ingredient {
+    grid-template-columns: 39px 1fr;
+  }
+  @media (max-height: 760px) {
+    .live .ingredient {
+      padding: 5px;
+      grid-template-columns: 35px 1fr;
+    }
+    .live .ingredient .sprite {
+      width: 35px;
+    }
+    .live .flask {
+      width: 36px;
+    }
+    .live .callout {
+      padding: 4px 2px;
+    }
+    .live .cup {
+      padding: 3px 6px;
+    }
+    .live .cup.active {
+      padding: 2px 5px;
+    }
+    .live .cup .axes b {
+      font-size: 17px;
+    }
+    .live .axes em {
+      font-size: 12px;
+    }
+    .live .cup .axes {
+      margin-top: 2px;
+    }
+    .live .cup .axes > span {
+      padding: 2px;
+    }
+    .live .cup.active .cap {
+      padding: 2px 8px;
+    }
+    .live .choices {
+      gap: 4px;
+    }
+    .live .ingredient strong {
+      font-size: 14px;
+    }
+    .live .ingredient small {
+      line-height: 1.25;
+    }
+  }
+  @media (max-width: 370px) {
+    .live .ingredient {
+      grid-template-columns: 26px 1fr;
+      padding: 4px;
+      gap: 2px 3px;
+    }
+    .live .ingredient .sprite {
+      width: 26px;
+    }
+    .live .ingredient strong {
+      font-size: 13.5px;
+    }
+    .live .flask {
+      width: 28px;
+    }
+    .live .additions {
+      font-size: 12px;
+      gap: 4px;
+    }
+    .live .cup .axes b {
+      font-size: 16px;
+    }
+    .live .cup .axes {
+      font-size: 12px;
+    }
+  }
+  @media (max-height: 645px) {
+    .guided .ingredient:disabled {
+      display: none;
+    }
+    .guided .ingredient.cue {
+      grid-column: 1/-1;
+    }
+    .live .cup .axes em {
+      display: inline;
+      margin-right: 1px;
+    }
+    .live .cup .axes {
+      gap: 1px;
+    }
+    .live .cup .axes > span {
+      padding: 3px 0;
+    }
+    .live .cup .axes b {
+      font-size: 15px;
+    }
+    .live .callout {
+      font-size: 12px;
+    }
+  }
+}

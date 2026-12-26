@@ -10,11 +10,15 @@ Make two exact mixtures using six different ingredients from a shelf of seven. D
 
 Tap an ingredient to commit it. The shelf shows the outgoing spark. Notebook shows the committed reaction chain. A full vessel can still receive a spark. A challenge round allows two submissions. Restarting early forfeits the round. Practice covers one submission with undo.
 
-The outlined vessel receives the next drop. Each column shows the current value and its target. Ingredients keep their place on the shelf after use and indicate which cup received them.
+The outlined vessel receives the next drop. Ingredient labels show the axes they change. The arrow names the other cup and the spark it will receive. Used ingredients keep their shelf positions in challenges.
 
-Choose **Learn to play** for a worked example or **Practice** for two shorter positions with undo. **Casebook** holds 24 challenges with separate saves. Filter by **Unsolved** or **Solved** to find a case. The main button resumes your current challenge or suggests an unsolved case after a win. Committed challenge moves are final. Retrying keeps earlier wins.
+After a missed first pair, compare both final mixtures. Positive differences show an excess, negative differences show a shortage, and a check mark means an exact match. **Study last drop** shows the committed changes in order. **Begin try 2** resets the vessels and keeps the first recipe in Notebook. You can leave and return during the review.
+
+Choose **Learn to play** for a worked example or **Practice** for two shorter positions with undo. **Casebook** holds 24 challenges with separate saves. Filter by **Unsolved** or **Solved** to find a case. The case button resumes your current challenge or suggests an unsolved case after a win. Committed challenge moves are final. Retrying keeps earlier wins.
 
 The game records progress under `alembic:edition-v` in the current browser. If storage is blocked, progress lasts for the open tab. **Playtest record** exports up to 100 ended or restarted attempts as Edition V JSON, including any optional ratings. Guided and practice games stay out of the export. Nothing is sent to a server.
+
+On a first visit, **Learn to play** comes first. In portrait play, the turn counter shares the navigation bar. Browser Back can dismiss an open panel. For the mobile regression checks see [Phone checks](docs/phone-checks.md).
 
 ## Running it
 

@@ -4,7 +4,7 @@ import { initial, apply, type Action, type Scenario } from './rules.ts'
 export type Mode = 'home' | 'challenge' | 'guide' | 'practice'
 type Outcome = 'won' | 'lost' | 'abandoned'
 type RecordEntry = { case: number; attempt: number; outcome: Outcome; path: Action[]; feeling?: string }
-type Progress = { attempts: number; won: boolean; path: Action[]; first?: Outcome }
+type Progress = { secondStarted?: boolean; attempts: number; won: boolean; path: Action[]; first?: Outcome }
 export interface Save {
   mode: Mode
   index: number
