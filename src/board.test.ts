@@ -1,10 +1,10 @@
-import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { guide, line } from './content.ts'
+import { test } from 'node:test'
+import { guide, line, cases } from './content.ts'
 import { initial, apply } from './rules.ts'
 import { sprite } from './icons.ts'
 import { names } from './catalog.ts'
-import { board } from './board.ts'
+import { board, intermission, history } from './board.ts'
 
 test('ingredients keep their names, artwork and shelf position after use', () => {
   let s = initial(guide)
@@ -23,4 +23,20 @@ test('ingredients keep their names, artwork and shelf position after use', () =>
     })
     s = apply(s, id)
   }
+})
+
+test('review the real failed pair and full final chain before starting a second try', () => {
+  const c = cases[0]!
+  const path = [1, 11, 15, 9, 13, 7]
+  const s = path.reduce(apply, initial(c))
+  const html = intermission(s)
+  assert.match(html, /Begin try 2/)
+  assert.match(html, /Ember key · 8 rules · Sent \+1 Heat to A/)
+  assert.match(html, /Brilliance, 6 of 5, 1 over/)
+  assert.match(html, /Resonance, 5 of 7, 2 short/)
+  const entries = history(c, path)
+  assert.ok(entries.indexOf('Drop 6') < entries.indexOf('Drop 1'))
+  assert.match(entries, /Rule 10.*Target B.*Sent \+1 Heat to A · 6 → 7/s)
+  assert.match(board(s), /First recipe/)
+  assert.match(board(s), /Heat plus /)
 })
