@@ -6,7 +6,7 @@ export default defineConfig({
     frame({
       name: 'The Alchemist’s Garden',
       shortName: 'Alembic',
-      description: 'Mix three ingredients in the right order.',
+      description: 'Make two exact mixtures with six drops and a spark between vessels.',
       bar: '#72517d',
       paper: '#faf9f5',
     }),
