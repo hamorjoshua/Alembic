@@ -8,6 +8,8 @@ Make two exact mixtures using six different ingredients from a shelf of seven. D
 
 ## Playing
 
+The gold label and open socket mark the next vessel. Each drop fills a socket with its ingredient. Follow the arrow between the flasks to see which way the last spark crossed. The five gauges show the current levels, with a black line at each target. Read the numbers underneath for an exact comparison.
+
 Tap an ingredient to commit it. The shelf shows the outgoing spark. Notebook shows the committed reaction chain. A full vessel can still receive a spark. A challenge round allows two submissions. Restarting early forfeits the round. Practice covers one submission with undo.
 
 The outlined vessel receives the next drop. Ingredient labels show the axes they change. The arrow names the other cup and the spark it will receive. Used ingredients keep their shelf positions in challenges.
@@ -43,7 +45,7 @@ Anything merged into `main` is tested, built and published at <https://hamorjosh
 
 ## Source
 
-- `src/main.ts` starts the app and handles navigation and input. `src/board.ts` draws the position, reference panels, history and results.
+- `src/main.ts` starts the app and handles navigation and input. `src/board.ts` draws the position, reference panels, history and results. `src/vessels.ts` draws the flasks, spark and gauges from the reaction log.
 - `src/rules.ts` applies checked actions to immutable positions. `src/catalog.ts` and `src/content.ts` contain the game tables and fixed scenarios.
 - `src/save.ts` checks saved command histories and stores local progress. `src/solutions.test.ts` contains spoilers and stays out of the browser bundle.
 - [The shared frame](src/frame/README.md) handles installation, offline caches, updates and safe areas.

@@ -1,3 +1,4 @@
+import { cups, letters, palette } from './vessels.ts'
 import { sprite } from './icons.ts'
 import { axes, names, reactions, values } from './catalog.ts'
 import { brew, type State, type Scenario } from './rules.ts'
@@ -10,8 +11,6 @@ export const labels = {
   unitSuffix: ' per try',
 }
 export const progress = (s: State) => 'Try ' + (s.first ? 2 : 1) + ' · Drop ' + s.t + ' / 6'
-const letters = 'HBMOR'
-const palette = ['#a22f31', '#8a5909', '#0a7152', '#295d9d', '#854992']
 const key = axes.map((v, i) => letters[i] + ' ' + v).join(' · ')
 function chemistry() {
   return (
@@ -40,53 +39,9 @@ export function reference(_s: State, _path: number[]) {
   )
 }
 
-function flask(j: number, n: number) {
-  const y = 62 - n * 11
-  return `<svg class="flask" viewBox="0 0 56 72" aria-hidden="true"><path d="M18 4H38M21 5V25L5 55Q1 65 11 65H45Q55 65 51 55L35 25V5" stroke="currentColor" stroke-width="2" fill="#fffdf0"/><path stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M18 4h20"/>
- <path d="M${9 + n * 5} ${y}Q26 ${y - 5} ${47 - n * 5} ${y}L48 58Q50 62 44 62H12Q6 62 8 58Z" fill="${j ? '#88c96c' : '#ffb336'}" opacity="${n ? 0.85 : 0}"/>
- <text x="28" y="53" text-anchor="middle" font-family="Title,serif" font-size="19">${'AB'[j]}</text></svg>`
-}
-function cups(s: State, compare = false) {
-  return brew(s.c, s.drops)
-    .cups.map((v, j) => {
-      const used = s.drops.filter((_, i) => i % 2 === j).length,
-        active = !compare && s.status === 'live' && s.drops.length % 2 === j
-      const nums = v
-        .map((n, i) => {
-          const goal = s.c.goals[j]![i]!
-          const gap = n - goal
-          const delta = compare ? `<strong>${gap === 0 ? '✓' : signed(gap)}</strong>` : ''
-          return `<span aria-label="${axes[i]}, ${n} of ${goal}${compare ? (gap === 0 ? ', matched' : ', ' + Math.abs(gap) + (gap > 0 ? ' over' : ' short')) : ''}" class="${n === goal ? 'matched' : n > goal ? 'over' : ''}"><em style="color:${palette[i]}">${letters[i]}</em><b>${n}</b>/${goal}${delta}</span>`
-        })
-        .join('')
-      return box(
-        flask(j, used) +
-          box(
-            between(
-              cap((active ? 'Fill ' : 'Cup ') + 'AB'[j] + ' · ' + used + '/3'),
-              small('Base · ' + names[s.c.base[j]! - 1]),
-            ) + box(nums, 'axes'),
-            'mix',
-          ),
-        'cup' + (active ? ' active' : ''),
-      )
-    })
-    .join('')
-}
 export function board(s: State, target?: number) {
   const j = s.drops.length % 2,
-    { cups: now, log } = brew(s.c, s.drops)
-  const last = log.at(-1)
-  const note = last
-    ? names[last.id - 1] +
-      ' · ' +
-      last.fires.length +
-      (last.fires.length === 1 ? ' rule' : ' rules') +
-      ' · ' +
-      (last.axis < 0 ? 'No spark' : '→ ' + 'AB'[j] + ' +1 ' + axes[last.axis])
-    : s.first
-      ? 'Final try · Previous recipe in Notebook'
-      : 'Current / target · A spark can change a full cup.'
+    { cups: now } = brew(s.c, s.drops)
   const ingredients = s.c.ids
     .map((k) => {
       const used = s.drops.indexOf(k),
@@ -118,11 +73,22 @@ export function board(s: State, target?: number) {
     })
     .join('')
   return (
-    box(cups(s) + box(note, 'callout'), 'position') +
+    box(cups(s), 'position') +
     box(
-      between(cap('Add to ' + 'AB'[j]), small('→ Spark to other cup')) +
-        box(ingredients, 'grid shelf') +
-        small(key) +
+      between(cap('Add to ' + 'AB'[j]), small('Current / target · ✦ Spark')) +
+        box(
+          ingredients +
+            box(
+              axes
+                .map(
+                  (a, i) =>
+                    '<span><b style="color:' + palette[i] + '">' + letters[i] + '</b> ' + a + '</span>',
+                )
+                .join(''),
+              'shelf-key',
+            ),
+          'grid shelf',
+        ) +
         (s.first
           ? box(cap('First recipe · A then B') + small(s.first.map((k) => names[k - 1]).join(' · ')), 'card')
           : ''),
