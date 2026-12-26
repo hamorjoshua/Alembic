@@ -40,3 +40,20 @@ test('review the real failed pair and full final chain before starting a second 
   assert.match(board(s), /First recipe/)
   assert.match(board(s), /Heat plus /)
 })
+
+test('vessels keep alternating ingredients, measure each axis and show only the last spark', () => {
+  let s = initial(guide)
+  for (const id of line) {
+    const html = board(s)
+    const sockets = [...html.matchAll(/class="sockets">(.*?)<\/div>/gs)]
+    assert.equal(sockets.length, 2)
+    assert.equal(html.match(/class="open"/g)?.length, 1)
+    assert.equal(html.match(/class="vial"/g)?.length, 10)
+    assert.equal(html.match(/class="filled"/g)?.length ?? 0, s.drops.length)
+    s.drops.forEach((k, i) => assert.ok(sockets[i % 2]![1]!.includes(sprite(k - 1))))
+    if (s.drops.length === 1) assert.doesNotMatch(html, /Spark sent to/)
+    if (s.drops.length === 3) assert.match(html, /\+1 Resonance.*A → B.*Spark sent to B/s)
+    if (s.drops.length === 4) assert.match(html, /\+1 Motion.*A ← B.*Spark sent to A/s)
+    s = apply(s, id)
+  }
+})

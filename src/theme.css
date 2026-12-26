@@ -34,75 +34,6 @@
 .actions button {
   border-radius: 28px;
 }
-.cup {
-  display: flex;
-  align-items: center;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  background: var(--card);
-  padding: 9px;
-  gap: 9px;
-  box-shadow: var(--shadow);
-}
-.cup.active {
-  border: 2px solid var(--accent);
-  padding: 8px;
-  background: #f3fadf;
-}
-.cup.active .cap {
-  background: var(--accent);
-  color: #fffbea;
-  border-radius: 20px;
-  padding: 4px 9px;
-  letter-spacing: 0.04em;
-}
-.flask {
-  width: 50px;
-  flex: none;
-  color: #355a3d;
-}
-.mix {
-  flex: 1;
-}
-.axes {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 3px;
-  text-align: center;
-  font-size: 13px;
-  line-height: 1.2;
-}
-.mix .axes {
-  margin-top: 5px;
-}
-.mix .axes span {
-  background: #00000008;
-  border-radius: 7px;
-  padding: 3px 1px;
-  color: #52604a;
-}
-.axes em {
-  display: block;
-  font-size: 12px;
-  font-weight: 800;
-  font-style: normal;
-}
-.axes b {
-  color: var(--ink);
-  font-size: 19px;
-}
-.axes span.matched {
-  background: #d1edbd;
-}
-.axes span.over {
-  background: #ffddca;
-}
-.callout {
-  font-size: 13px;
-  padding: 8px 11px;
-  text-align: center;
-  text-wrap: balance;
-}
 .ingredient {
   display: grid;
   grid-template-columns: 43px auto;
@@ -137,12 +68,6 @@
   border-style: dashed;
 }
 @media (max-width: 380px) {
-  .flask {
-    width: 39px;
-  }
-  .cup {
-    gap: 5px;
-  }
   .ingredient {
     grid-template-columns: 34px auto;
     gap: 3px 5px;
