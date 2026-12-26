@@ -7,8 +7,8 @@ export default defineConfig({
       name: 'The Alchemist’s Garden',
       shortName: 'Alembic',
       description: 'Make two exact mixtures with six drops and a spark between vessels.',
-      bar: '#72517d',
-      paper: '#faf9f5',
+      bar: '#092d26',
+      paper: '#f6f2dd',
     }),
   ],
 })

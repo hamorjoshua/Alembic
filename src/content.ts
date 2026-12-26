@@ -3,7 +3,7 @@ import type { Action, Scenario } from './rules.ts'
 export const id = 'alembic'
 export const name = 'Alembic'
 export const title = "The Alchemist’s Garden"
-export const goal = "Make two exact mixtures from seven ingredients. Every reaction can change the other vessel."
+export const goal = "Brew two exact mixtures. A spark from one vessel can change the other."
 export const unit = 'Drop'
 export const limit = 6
 export const help = "<h3>Read each vessel</h3><p>The large number is the current value. The smaller number is the exact target. Each vessel has a free starter. Use six different shelf items, alternating A and B. Tapping an item commits it.</p>\n <h3>Follow the spark</h3><p>Add the five printed values. Check the ten rules in order once. If a rule fires, apply its changes before checking the next. Every number stays between 0 and 12.</p>\n <p>The <strong>first</strong> rule to fire sends one point of its triggering axis to the other vessel after the chain. It causes no immediate reactions there. A spark can change a vessel even after its third drop.</p>\n <h3>Two submissions</h3><p>Hit both targets after drop 6. A miss resets both vessels and restores the same shelf for one more try. Check Notebook for your last attempt. Your first round is recorded separately from later retries. Abandoning a started round counts as a loss.</p>"
