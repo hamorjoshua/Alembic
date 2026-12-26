@@ -1,3 +1,4 @@
+import { sprite } from './icons.ts'
 import { axes, names, reactions, values } from './catalog.ts'
 import { brew, type State, type Scenario } from './rules.ts'
 import { between, box, cap, option, signed, small, table } from './ui.ts'
@@ -41,9 +42,9 @@ export function reference(_s: State, _path: number[]) {
 
 function flask(j: number, n: number) {
   const y = 62 - n * 11
-  return `<svg class="flask" viewBox="0 0 56 72" aria-hidden="true"><path d="M18 4H38M21 5V25L5 55Q1 65 11 65H45Q55 65 51 55L35 25V5" stroke="currentColor" stroke-width="2" fill="none"/>
- <path d="M${9 + n * 5} ${y}Q26 ${y - 5} ${47 - n * 5} ${y}L48 58Q50 62 44 62H12Q6 62 8 58Z" fill="${j ? '#f5b65e' : '#6ad6b9'}" opacity="${n ? 0.85 : 0}"/>
- <text x="28" y="53" text-anchor="middle" font-family="Georgia,serif" font-size="19">${'AB'[j]}</text></svg>`
+  return `<svg class="flask" viewBox="0 0 56 72" aria-hidden="true"><path d="M18 4H38M21 5V25L5 55Q1 65 11 65H45Q55 65 51 55L35 25V5" stroke="currentColor" stroke-width="2" fill="#fffdf0"/><path stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M18 4h20"/>
+ <path d="M${9 + n * 5} ${y}Q26 ${y - 5} ${47 - n * 5} ${y}L48 58Q50 62 44 62H12Q6 62 8 58Z" fill="${j ? '#88c96c' : '#ffb336'}" opacity="${n ? 0.85 : 0}"/>
+ <text x="28" y="53" text-anchor="middle" font-family="Title,serif" font-size="19">${'AB'[j]}</text></svg>`
 }
 function cups(s: State) {
   return brew(s.c, s.drops)
@@ -88,7 +89,12 @@ export function board(s: State, target?: number) {
       const bits = box(v.map((n, i) => `<span style="color:${palette[i]}">${n}</span>`).join(''), 'axes')
       return option(
         k,
-        '<strong>' + names[k - 1] + '</strong>' + bits + small(used >= 0 ? 'Used in ' + 'AB'[used % 2] : spark),
+        sprite(k - 1) +
+          '<strong>' +
+          names[k - 1] +
+          '</strong>' +
+          bits +
+          small(used >= 0 ? 'Used in ' + 'AB'[used % 2] : spark),
         target,
         used >= 0,
         'ingredient',
@@ -96,11 +102,11 @@ export function board(s: State, target?: number) {
     })
     .join('')
   return (
-    cups(s) +
-    box(note, 'callout') +
-    between(cap('Choose for ' + 'AB'[j]), small('H · B · M · O · R')) +
-    box(ingredients, 'grid') +
-    small(key)
+    box(cups(s) + box(note, 'callout'), 'position') +
+    box(
+      between(cap('Choose for ' + 'AB'[j]), small('H · B · M · O · R')) + box(ingredients, 'grid') + small(key),
+      'choices',
+    )
   )
 }
 export function result(s: State) {
@@ -121,6 +127,7 @@ export function history(c: Scenario, path: number[]) {
       .log.map(({ id, i, v, axis, raw, fires, receiver }, n) =>
         box(
           cap('Drop ' + (n + 1) + ' · ' + 'AB'[i]) +
+            sprite(id - 1) +
             '<h3>' +
             names[id - 1] +
             '</h3>' +
